@@ -36,17 +36,9 @@
 }
 
 @font-face {
-  font-family: 'Departure Mono';
+  font-family: 'ChicagoFLF';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url(/fonts/departure-mono/regular.woff2) format('woff2');
-}
-
-@font-face {
-  font-family: 'Pixelify Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(/fonts/pixelify-sans/regular.ttf) format('truetype');
+  src: url(/fonts/chicago-flf/regular.woff2) format('woff2');
 }

@@ -1,26 +1,40 @@
 {{ define "main" }}
-  <div class="docs-layout">
-    {{ partial "docs-sidebar" . }}
-
-    <article class="docs-content">
-      <header class="page-header">
-        <h1>{{ .Title }}</h1>
-        {{ with .Description }}
-          <p>{{ . }}</p>
-        {{ end }}
-        {{ with .Params.cadence }}
-          <p>Updates: {{ . }}.</p>
-        {{ end }}
-        {{ partial "release-line" . }}
-      </header>
-
-      <div class="prose">
-        {{ .Content }}
+  <div class="s7-docs-stage">
+    <div class="s7-window s7-window--docs is-focused">
+      <div class="s7-titlebar">
+        <a class="s7-box" href="{{ site.Home.RelPermalink }}" aria-label="Return to Stark HD desktop" title="Back to Stark HD"></a>
+        <span class="s7-stripes" aria-hidden="true"></span>
+        <span class="s7-title">{{ .FirstSection.Title }} &mdash; {{ .Title }}</span>
+        <span class="s7-stripes" aria-hidden="true"></span>
       </div>
+      <div class="s7-statusbar">
+        <span>{{ .RelPermalink }}</span>
+        {{ with .FirstSection.Params.release }}<span>{{ .version }}</span>{{ end }}
+      </div>
+      <div class="s7-body docs-layout">
+        {{ partial "docs-sidebar" . }}
 
-      {{ partial "page-nav" . }}
-    </article>
+        <article class="docs-content">
+          <header class="page-header">
+            <h1>{{ .Title }}</h1>
+            {{ with .Description }}
+              <p>{{ . }}</p>
+            {{ end }}
+            {{ with .Params.cadence }}
+              <p>Updates: {{ . }}.</p>
+            {{ end }}
+            {{ partial "release-line" . }}
+          </header>
 
-    {{ partial "page-toc" . }}
+          <div class="prose">
+            {{ .Content }}
+          </div>
+
+          {{ partial "page-nav" . }}
+        </article>
+
+        {{ partial "page-toc" . }}
+      </div>
+    </div>
   </div>
 {{ end }}

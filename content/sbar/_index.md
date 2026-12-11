@@ -5,7 +5,6 @@ weight: 40
 showDocList: false
 aliases: ["/sbar/main/"]
 homeSummary: "Keeps an eye on everything, up top."
-homeHello: "I show."
 homeSays: "\"type\": \"datetime\""
 homeInstall: "brew install starkwm/formulae/sbar"
 homeDetails: "Show system information, media, and workspaces using native providers. Add shell commands and streaming plugins, then style the bar with JSON."

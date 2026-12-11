@@ -1,20 +1,85 @@
-<div class="site-footer__inner">
-  <div class="site-footer__links">
+<div class="s7-strip" id="s7-strip" role="toolbar" aria-label="Control Strip">
+  <button class="s7-strip__cap s7-strip__close" type="button" id="s7-strip-toggle" aria-label="Collapse Control Strip" aria-expanded="true" title="Collapse Control Strip">
+    <span class="s7-strip__dot" aria-hidden="true"></span>
+  </button>
+
+  <span class="s7-strip__arrow s7-strip__arrow--left" aria-hidden="true"></span>
+
+  <div class="s7-strip__modules">
+    <a class="s7-strip__mod" href="{{ site.Home.RelPermalink }}" aria-label="Stark HD Desktop" title="Stark HD Desktop">
+      <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+        <rect x="1" y="4" width="14" height="8" fill="var(--win-bg)" stroke="currentColor" stroke-width="1" />
+        <rect x="2" y="9" width="12" height="2" fill="var(--chrome-dark)" />
+        <rect x="1" y="9" width="14" height="1" fill="currentColor" />
+        <rect x="11" y="10" width="2" height="1" fill="var(--lime)" />
+        <rect x="3" y="6" width="5" height="1" fill="currentColor" />
+      </svg>
+      <span class="s7-strip__tri" aria-hidden="true"></span>
+    </a>
+
+    {{ if .IsHome }}
+      <button class="s7-strip__mod" type="button" id="cs-tile" aria-pressed="false" aria-label="Toggle swm layout (Float / Dwindle)" title="swm: Float (click to tile)">
+        <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="1" y="2" width="14" height="12" fill="var(--win-bg)" stroke="currentColor" stroke-width="1" />
+          <rect x="2" y="3" width="6" height="10" fill="var(--lime-bright)" />
+          <rect x="8" y="2" width="1" height="12" fill="currentColor" />
+          <rect x="8" y="8" width="7" height="1" fill="currentColor" />
+        </svg>
+        <span class="s7-strip__tri" aria-hidden="true"></span>
+      </button>
+
+      <button class="s7-strip__mod" type="button" id="cs-borders" aria-pressed="false" aria-label="Toggle sborders focus outline" title="sborders: Off">
+        <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="2" y="2" width="12" height="12" fill="var(--win-bg)" stroke="var(--lime)" stroke-width="2" />
+          <rect x="4" y="4" width="8" height="2" fill="currentColor" />
+        </svg>
+        <span class="s7-strip__tri" aria-hidden="true"></span>
+      </button>
+    {{ end }}
+
+    <button class="s7-strip__mod" type="button" id="cs-wallpaper" aria-label="Switch desktop pattern" title="Desktop pattern: Classic">
+      <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+        <rect x="1" y="2" width="14" height="10" fill="var(--win-bg)" stroke="currentColor" stroke-width="1" />
+        <rect x="2" y="3" width="4" height="8" fill="var(--lime)" />
+        <rect x="6" y="3" width="4" height="8" fill="var(--chrome-dark)" />
+        <rect x="10" y="3" width="4" height="8" fill="var(--text-muted)" />
+        <rect x="5" y="12" width="6" height="2" fill="currentColor" />
+      </svg>
+      <span class="s7-strip__tri" aria-hidden="true"></span>
+    </button>
+
+    <button class="s7-strip__mod docs-search-trigger" type="button" id="footer-find" aria-haspopup="dialog" aria-controls="docs-search" aria-keyshortcuts="/" aria-label="Find in Docs (/)" title="Find in Docs (/)" hidden>
+      <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" fill="var(--win-bg)" stroke="currentColor" stroke-width="1.5" />
+        <rect x="10" y="10" width="2" height="2" fill="currentColor" />
+        <rect x="12" y="12" width="2" height="2" fill="currentColor" />
+      </svg>
+      <span class="s7-strip__tri" aria-hidden="true"></span>
+    </button>
+
     {{ range .Site.Menus.footer }}
-      <a href="{{ .URL }}">
-        {{ if eq .Name "GitHub" }}
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.64 1.22 3.28.94.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.16a10.76 10.76 0 0 1 5.63 0c2.15-1.46 3.09-1.16 3.09-1.16.61 1.55.23 2.69.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z" /></svg>
-        {{ end }}
-        {{ .Name }}
+      <a class="s7-strip__mod" href="{{ .URL }}" aria-label="{{ .Name }}" title="{{ .Name }}">
+        <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <path d="M5 2h6v1h2v2h1v5h-1v2h-2v1H9v-2h1V9h1V6h-1V5H6v1H5v3h1v2h1v2H5v-1H3v-2H2V5h1V3h2V2z" fill="currentColor" />
+        </svg>
+        <span class="s7-strip__tri" aria-hidden="true"></span>
       </a>
     {{ end }}
+
+    <a class="s7-strip__mod" href="https://gohugo.io/" aria-label="Powered by Hugo · Built in Manchester, UK" title="Powered by Hugo · Built in Manchester, UK">
+      <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+        <rect x="3" y="2" width="10" height="12" fill="var(--win-bg)" stroke="currentColor" stroke-width="1" />
+        <rect x="5" y="5" width="6" height="1" fill="currentColor" />
+        <rect x="5" y="8" width="6" height="1" fill="currentColor" />
+        <rect x="5" y="11" width="4" height="1" fill="currentColor" />
+      </svg>
+      <span class="s7-strip__tri" aria-hidden="true"></span>
+    </a>
   </div>
 
-  <div class="site-footer__credit">
-    Powered by <a href="https://gohugo.io/">Hugo</a>
-  </div>
+  <span class="s7-strip__arrow s7-strip__arrow--right" aria-hidden="true"></span>
 
-  <div class="site-footer__location">
-    Built in Manchester, United Kingdom
-  </div>
+  <button class="s7-strip__tab" type="button" id="s7-strip-tab" aria-label="Toggle Control Strip" title="Control Strip">
+    <span class="s7-strip__grip" aria-hidden="true"></span>
+  </button>
 </div>

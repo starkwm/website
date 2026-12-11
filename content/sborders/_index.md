@@ -3,7 +3,6 @@ title: "sborders"
 description: "Configurable window borders for macOS, with focus tracking and live configuration reloads."
 weight: 60
 homeSummary: "Puts a border around your windows."
-homeHello: "I outline."
 homeSays: "sborders set width 6"
 homeInstall: "brew install starkwm/formulae/sborders"
 release:

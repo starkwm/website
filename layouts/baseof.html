@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html data-theme="dark" lang="{{ site.Params.htmlLang | default "en-GB" }}">
+<html data-theme="light" lang="{{ site.Params.htmlLang | default "en-GB" }}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,6 +12,9 @@
     <script src="/js/theme.js"></script>
     <script src="/js/avatar-motion.js" defer></script>
     <script src="/js/docs-search.js" defer></script>
+    {{ if .IsHome }}
+      <script src="/js/s7-desktop.js" defer></script>
+    {{ end }}
     {{ if in (slice "page" "section") .Kind }}
       <script src="/js/docs-tools.js" defer></script>
     {{ end }}
@@ -38,5 +41,6 @@
       {{ partial "footer" . }}
     </footer>
     {{ partial "docs-search" . }}
+    {{ partial "about-dialog" . }}
   </body>
 </html>

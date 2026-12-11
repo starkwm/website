@@ -1,45 +1,179 @@
 {{ define "title" }}{{ .Site.Title }}{{ end }}
 
 {{ define "main" }}
-  <div class="home-layout">
-    <section class="home-hero" aria-labelledby="home-title">
-      <div class="home-hero__intro">
-        <div>
-          <h1 class="home-hero__title" id="home-title">Meet the crew<br />that runs your Mac.</h1>
-          <p class="home-hero__lede">Five small, open-source tools. They tile windows, tag them, draw borders, listen to your keyboard, and draw a status bar. They all take orders from the shell.</p>
-        </div>
-        <div class="home-install">
-          <p class="home-install__label">Add the Homebrew tap · macOS 26+ · Apple silicon</p>
-          <pre class="home-install__command"><span aria-hidden="true">$ </span>brew tap starkwm/formulae</pre>
-        </div>
-      </div>
-    </section>
-
-    <div class="member-list">
-      {{ range $index, $page := site.Sections.ByWeight }}
-        <section class="member" id="{{ .Section }}" aria-labelledby="project-{{ .Section }}">
-          <div class="member__stage">
-            {{ partial "project-avatar" . }}
-            {{ with .Params.homeSays }}<code class="speech member__says">{{ . }}</code>{{ end }}
+  {{ $sections := site.Sections.ByWeight }}
+  {{ $first := index $sections 0 }}
+  <div class="s7-desktop" id="s7-desktop" data-layout="float" data-borders="off">
+    <div class="s7-stage">
+      <div class="s7-workspace">
+        <!-- Finder Window: Stark HD -->
+        <section class="s7-window s7-window--finder is-focused" id="win-finder" aria-labelledby="win-finder-title">
+          <div class="s7-titlebar" data-drag-handle="win-finder">
+            <span class="s7-box" aria-hidden="true"></span>
+            <span class="s7-stripes" aria-hidden="true"></span>
+            <span class="s7-title" id="win-finder-title">Stark HD</span>
+            <span class="s7-stripes" aria-hidden="true"></span>
+            <button class="s7-box s7-box--zoom" type="button" aria-label="Collapse Stark HD window" aria-expanded="true" title="Collapse / Expand" data-shade="win-finder"></button>
           </div>
-          <div class="member__details">
-            <div class="member__heading">
-              <span class="member__number" aria-hidden="true">{{ printf "%02d" (add $index 1) }}</span>
-              <h2 class="member__name" id="project-{{ .Section }}"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-              {{ with .Params.release }}<span class="member__version">{{ .version }}</span>{{ end }}
+          <div class="s7-statusbar s7-statusbar--finder">
+            <span>{{ len $sections }} items</span>
+            <span>open source</span>
+            <span>macOS 26+ &middot; Apple silicon</span>
+          </div>
+          <div class="s7-body s7-body--with-scroll">
+            <div class="s7-body__main">
+              <div class="finder-intro">
+                <h1 class="finder-intro__title">Meet the crew that runs your Mac.</h1>
+                <p class="finder-intro__lede">Five small, open-source tools for tiling, hotkeys, status bars, window tags, and focus borders. They all take orders from the shell.</p>
+              </div>
+
+              <div class="finder-grid" role="list" aria-label="Stark projects">
+                {{ range $index, $page := $sections }}
+                  {{ $ver := "" }}
+                  {{ with .Params.release }}{{ $ver = .version }}{{ end }}
+                  <a
+                    class="finder-icon{{ if eq $index 0 }} is-selected{{ end }}"
+                    href="{{ .RelPermalink }}"
+                    role="listitem"
+                    data-tool="{{ .Section }}"
+                    data-name="{{ .Title }}"
+                    data-version="{{ $ver }}"
+                    data-summary="{{ .Params.homeSummary | default .Description }}"
+                    data-desc="{{ .Params.homeDetails | default .Description }}"
+                    data-says="{{ .Params.homeSays | default "" }}"
+                    data-install="{{ .Params.homeInstall | default "" }}"
+                    data-url="{{ .RelPermalink }}"
+                    data-gif="/avatars/{{ .Section }}-transparent.gif"
+                    data-png="/avatars/{{ .Section }}-transparent.png"
+                  >
+                    <span class="finder-icon__img">
+                      {{ partial "project-avatar" . }}
+                    </span>
+                    <span class="finder-icon__label">{{ .Title }}</span>
+                  </a>
+                {{ end }}
+              </div>
             </div>
-            <p class="member__summary">{{ .Params.homeSummary | default .Description }}</p>
-            {{ with (.Params.homeDetails | default .Description) }}
-              <p class="member__description">{{ . }}</p>
-            {{ end }}
-            {{ partial "home-sketch" .Section }}
-            <div class="member__actions">
-              {{ with .Params.homeInstall }}<code class="member__install">{{ . }}</code>{{ end }}
-              <a class="member__link" href="{{ .RelPermalink }}" aria-label="{{ .Title }} documentation">Documentation {{ partial "arrow" . }}</a>
+            <div class="s7-scrollbar" aria-hidden="true">
+              <span class="s7-scroll-arrow s7-scroll-arrow--up"></span>
+              <span class="s7-scroll-track"><span class="s7-scroll-thumb"></span></span>
+              <span class="s7-scroll-arrow s7-scroll-arrow--down"></span>
+              <span class="s7-growbox"></span>
             </div>
           </div>
         </section>
-      {{ end }}
+
+        <!-- Get Info Window -->
+        {{ with $first }}
+          {{ $firstVer := "" }}
+          {{ with .Params.release }}{{ $firstVer = .version }}{{ end }}
+          <section class="s7-window s7-window--info" id="win-info" aria-labelledby="info-title">
+            <div class="s7-titlebar" data-drag-handle="win-info">
+              <span class="s7-box" aria-hidden="true"></span>
+              <span class="s7-stripes" aria-hidden="true"></span>
+              <span class="s7-title" id="info-title">{{ .Title }} Info</span>
+              <span class="s7-stripes" aria-hidden="true"></span>
+              <button class="s7-box s7-box--zoom" type="button" aria-label="Collapse Info window" aria-expanded="true" title="Collapse / Expand" data-shade="win-info"></button>
+            </div>
+            <div class="s7-body s7-body--with-scroll">
+              <div class="s7-body__main info-body">
+                <div class="info-head">
+                  <div class="info-head__avatar" id="info-avatar">
+                    {{ partial "project-avatar" . }}
+                  </div>
+                  <div class="info-head__meta">
+                    <h2 class="info-name" id="info-name">{{ .Title }}</h2>
+                    <p class="info-summary" id="info-summary">{{ .Params.homeSummary | default .Description }}</p>
+                  </div>
+                </div>
+
+                <dl class="info-rows">
+                  <div class="info-row">
+                    <dt>Version:</dt>
+                    <dd id="info-ver">{{ $firstVer }}</dd>
+                  </div>
+                  <div class="info-row">
+                    <dt>Command:</dt>
+                    <dd><code id="info-says">{{ .Params.homeSays }}</code></dd>
+                  </div>
+                </dl>
+
+                <p class="info-desc" id="info-desc">{{ .Params.homeDetails | default .Description }}</p>
+
+                <div class="info-install-box">
+                  <code id="info-install">{{ .Params.homeInstall }}</code>
+                </div>
+
+                <div class="info-actions">
+                  <span class="info-copy-status" id="info-copy-status" role="status" aria-live="polite"></span>
+                  <button class="s7-btn" type="button" id="info-copy" data-copy="{{ .Params.homeInstall }}">Copy Install</button>
+                  <a class="s7-btn s7-btn--default" id="info-docs" href="{{ .RelPermalink }}">Open Docs</a>
+                </div>
+              </div>
+              <div class="s7-scrollbar" aria-hidden="true">
+                <span class="s7-scroll-arrow s7-scroll-arrow--up"></span>
+                <span class="s7-scroll-track"><span class="s7-scroll-thumb s7-scroll-thumb--tall"></span></span>
+                <span class="s7-scroll-arrow s7-scroll-arrow--down"></span>
+                <span class="s7-growbox"></span>
+              </div>
+            </div>
+          </section>
+        {{ end }}
+
+        <!-- Terminal Window: Shell (MPW Shell style) -->
+        <section class="s7-window s7-window--shell" id="win-shell" aria-labelledby="win-shell-title">
+          <div class="s7-titlebar" data-drag-handle="win-shell">
+            <span class="s7-box" aria-hidden="true"></span>
+            <span class="s7-stripes" aria-hidden="true"></span>
+            <span class="s7-title" id="win-shell-title">Shell &mdash; starkwm</span>
+            <span class="s7-stripes" aria-hidden="true"></span>
+            <button class="s7-box s7-box--zoom" type="button" aria-label="Collapse Shell window" aria-expanded="true" title="Collapse / Expand" data-shade="win-shell"></button>
+          </div>
+          <div class="s7-body s7-body--with-scroll">
+            <div class="s7-body__main shell-body">
+              <div class="shell-row">
+                <div><span class="shell-prompt">$</span> <code>brew tap starkwm/formulae</code></div>
+                <button class="s7-btn shell-copy-btn" type="button" id="tap-copy" data-copy="brew tap starkwm/formulae">Copy</button>
+              </div>
+              <div class="shell-section">
+                <div><span class="shell-prompt">$</span> <code id="shell-live">{{ with $first }}{{ .Params.homeSays }}{{ end }}</code><span class="shell-cursor" aria-hidden="true"></span></div>
+              </div>
+            </div>
+            <div class="s7-scrollbar" aria-hidden="true">
+              <span class="s7-scroll-arrow s7-scroll-arrow--up"></span>
+              <span class="s7-scroll-track"><span class="s7-scroll-thumb"></span></span>
+              <span class="s7-scroll-arrow s7-scroll-arrow--down"></span>
+              <span class="s7-growbox"></span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Classic System 7 Desktop Icons (right margin) -->
+      <aside class="s7-desktop-icons" aria-label="Desktop icons">
+        <button class="s7-desk-icon" type="button" id="desk-hd">
+          <svg class="s7-pixel-icon" width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="1" y="4" width="14" height="8" fill="var(--win-bg)" stroke="var(--text)" stroke-width="1" />
+            <rect x="2" y="9" width="12" height="2" fill="var(--chrome-dark)" />
+            <rect x="1" y="9" width="14" height="1" fill="var(--text)" />
+            <rect x="11" y="10" width="2" height="1" fill="var(--lime)" />
+            <rect x="3" y="6" width="5" height="1" fill="var(--text)" />
+          </svg>
+          <span class="s7-desk-icon__label">Stark HD</span>
+        </button>
+
+        <button class="s7-desk-icon" type="button" id="desk-trash">
+          <svg class="s7-pixel-icon" width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="5" y="1" width="6" height="2" fill="var(--win-bg)" stroke="var(--text)" stroke-width="1" />
+            <rect x="2" y="3" width="12" height="2" fill="var(--win-bg)" stroke="var(--text)" stroke-width="1" />
+            <rect x="3" y="5" width="10" height="10" fill="var(--win-bg)" stroke="var(--text)" stroke-width="1" />
+            <rect x="5" y="7" width="1" height="6" fill="var(--text)" />
+            <rect x="8" y="7" width="1" height="6" fill="var(--text)" />
+            <rect x="10" y="7" width="1" height="6" fill="var(--text)" />
+          </svg>
+          <span class="s7-desk-icon__label">Trash</span>
+        </button>
+      </aside>
     </div>
   </div>
 {{ end }}
