@@ -78,29 +78,44 @@
     schedule();
   }
 
+  const docsContent = document.querySelector(".docs-content");
+  const docsLayout = document.querySelector(".docs-layout");
+
+  function activeScroller() {
+    if (docsContent && docsContent.scrollHeight > docsContent.clientHeight + 2) return docsContent;
+    if (docsLayout && docsLayout.scrollHeight > docsLayout.clientHeight + 2) return docsLayout;
+    return null;
+  }
+
+  function scrollTopOf(scroller) {
+    return scroller ? scroller.scrollTop : window.scrollY;
+  }
+
   function update() {
     queued = false;
-    let active;
-    const readingLine = 80;
+    const scroller = activeScroller();
+    const topEdge = scroller ? scroller.getBoundingClientRect().top : 0;
+    const readingLine = topEdge + 120;
+    let active = headings[0];
     for (const item of headings) {
       if (item.heading.getBoundingClientRect().top <= readingLine) active = item;
     }
-    const atBottom = window.scrollY > 0 &&
-      window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    const pos = scrollTopOf(scroller);
+    const viewHeight = scroller ? scroller.clientHeight : window.innerHeight;
+    const totalHeight = scroller ? scroller.scrollHeight : document.documentElement.scrollHeight;
+    const atBottom = pos > 0 && pos + viewHeight >= totalHeight - 2;
     if (atBottom) active = headings.at(-1);
     if (navigationTarget) {
-      // A short page may reach its bottom before the requested heading reaches the reading line.
-      // Keep that heading selected through native scrolling, then resume tracking when reading moves.
-      if (navigationPosition !== undefined && Math.abs(window.scrollY - navigationPosition) > 2) {
+      if (navigationPosition !== undefined && Math.abs(pos - navigationPosition) > 2) {
         navigationTarget = undefined;
         navigationPosition = undefined;
       } else {
-        const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        const padding = parseFloat(getComputedStyle(scroller || document.documentElement).scrollPaddingTop) || 0;
         const destination = Math.max(0, Math.min(
-          document.documentElement.scrollHeight - window.innerHeight,
-          window.scrollY + navigationTarget.heading.getBoundingClientRect().top - padding
+          totalHeight - viewHeight,
+          pos + navigationTarget.heading.getBoundingClientRect().top - topEdge - padding
         ));
-        if (Math.abs(window.scrollY - destination) <= 2) navigationPosition = window.scrollY;
+        if (Math.abs(pos - destination) <= 2) navigationPosition = pos;
         active = navigationTarget;
       }
     }
@@ -115,6 +130,8 @@
     requestAnimationFrame(update);
   }
   window.addEventListener("scroll", schedule, { passive: true });
+  docsContent?.addEventListener("scroll", schedule, { passive: true });
+  docsLayout?.addEventListener("scroll", schedule, { passive: true });
   window.addEventListener("resize", schedule);
   window.addEventListener("hashchange", () => navigate(window.location.hash));
   // Clicking the current hash again does not fire hashchange. Search results can use full page URLs.
