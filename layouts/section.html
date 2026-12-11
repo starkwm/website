@@ -1,44 +1,58 @@
 {{ define "main" }}
-  <div class="docs-layout">
-    {{ partial "docs-sidebar" . }}
-
-    <article class="docs-content">
-      <header class="page-header">
-        <div class="page-header__title">
-          {{ if eq .Parent.Kind "home" }}
-            {{ partial "project-avatar" . }}
-          {{ end }}
-          <h1>{{ .Title }}</h1>
-        </div>
-        {{ with .Description }}
-          <p>{{ . }}</p>
-        {{ end }}
-        {{ partial "release-line" . }}
-      </header>
-
-      <div class="prose">
-        {{ .Content }}
+  <div class="s7-docs-stage">
+    <div class="s7-window s7-window--docs is-focused">
+      <div class="s7-titlebar">
+        <a class="s7-box" href="{{ site.Home.RelPermalink }}" aria-label="Return to Stark HD desktop" title="Back to Stark HD"></a>
+        <span class="s7-stripes" aria-hidden="true"></span>
+        <span class="s7-title">{{ .FirstSection.Title }} &mdash; {{ .Title }}</span>
+        <span class="s7-stripes" aria-hidden="true"></span>
       </div>
+      <div class="s7-statusbar">
+        <span>{{ .RelPermalink }}</span>
+        {{ with .FirstSection.Params.release }}<span>{{ .version }}</span>{{ end }}
+      </div>
+      <div class="s7-body docs-layout">
+        {{ partial "docs-sidebar" . }}
 
-      {{ if and .Pages (ne .Params.showDocList false) }}
-        <section class="doc-list" aria-labelledby="more-docs-heading">
-          <h2 id="more-docs-heading">Documentation</h2>
-          <div class="doc-list__items">
-            {{ range .Pages.ByWeight }}
-              <a class="doc-list__item" href="{{ .RelPermalink }}">
-                <span>{{ .Title }}</span>
-                {{ with .Description }}
-                  <small>{{ . }}</small>
-                {{ end }}
-              </a>
+        <article class="docs-content">
+          <header class="page-header">
+            <div class="page-header__title">
+              {{ if eq .Parent.Kind "home" }}
+                {{ partial "project-avatar" . }}
+              {{ end }}
+              <h1>{{ .Title }}</h1>
+            </div>
+            {{ with .Description }}
+              <p>{{ . }}</p>
             {{ end }}
+            {{ partial "release-line" . }}
+          </header>
+
+          <div class="prose">
+            {{ .Content }}
           </div>
-        </section>
-      {{ end }}
 
-      {{ partial "page-nav" . }}
-    </article>
+          {{ if and .Pages (ne .Params.showDocList false) }}
+            <section class="doc-list" aria-labelledby="more-docs-heading">
+              <h2 id="more-docs-heading">Documentation</h2>
+              <div class="doc-list__items">
+                {{ range .Pages.ByWeight }}
+                  <a class="doc-list__item" href="{{ .RelPermalink }}">
+                    <span>{{ .Title }}</span>
+                    {{ with .Description }}
+                      <small>{{ . }}</small>
+                    {{ end }}
+                  </a>
+                {{ end }}
+              </div>
+            </section>
+          {{ end }}
 
-    {{ partial "page-toc" . }}
+          {{ partial "page-nav" . }}
+        </article>
+
+        {{ partial "page-toc" . }}
+      </div>
+    </div>
   </div>
 {{ end }}

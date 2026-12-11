@@ -1,8 +1,30 @@
 .brand-avatar {
   display: block;
   flex: none;
-  width: 48px;
-  height: 48px;
+  width: 18px;
+  height: 18px;
+}
+
+.project-avatar {
+  display: block;
+  flex: none;
+  width: 64px;
+  height: 64px;
+}
+
+.finder-icon__img .project-avatar {
+  width: 56px;
+  height: 56px;
+}
+
+.info-head__avatar .project-avatar {
+  width: 60px;
+  height: 60px;
+}
+
+.page-header__title .project-avatar {
+  width: 56px;
+  height: 56px;
 }
 
 .project-avatar img,
@@ -13,9 +35,23 @@
   image-rendering: pixelated;
 }
 
-@media (max-width: 800px) {
-  .brand-avatar {
-    width: 40px;
-    height: 40px;
-  }
+/* Crisp 1px System 7 pixel outline so light-green sprites pop on white surfaces */
+:root:not([data-theme="dark"]) .project-avatar img {
+  filter:
+    drop-shadow(1px 0 0 #1e2a10)
+    drop-shadow(-1px 0 0 #1e2a10)
+    drop-shadow(0 1px 0 #1e2a10)
+    drop-shadow(0 -1px 0 #1e2a10)
+    saturate(1.14)
+    contrast(1.06);
+}
+
+:root:not([data-theme="dark"]) .brand-avatar img,
+:root:not([data-theme="dark"]) .s7-menu__icon {
+  filter:
+    drop-shadow(0.75px 0 0 #1e2a10)
+    drop-shadow(-0.75px 0 0 #1e2a10)
+    drop-shadow(0 0.75px 0 #1e2a10)
+    drop-shadow(0 -0.75px 0 #1e2a10)
+    saturate(1.15);
 }

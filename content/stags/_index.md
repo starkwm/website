@@ -3,7 +3,6 @@ title: "stags"
 description: "Tag windows and choose which groups to show in the active macOS Space."
 weight: 50
 homeSummary: "Sorts your windows into piles."
-homeHello: "I tag."
 homeSays: "stags view work chat"
 homeInstall: "brew install starkwm/formulae/stags"
 release:
