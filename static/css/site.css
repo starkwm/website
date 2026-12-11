@@ -1087,7 +1087,7 @@ a.s7-box:hover {
 .s7-window--docs {
   display: flex;
   flex-direction: column;
-  height: calc(100dvh - 108px);
+  height: calc(100dvh - 98px);
   min-height: 22rem;
 }
 
@@ -1586,7 +1586,7 @@ h4:hover .heading-anchor,
    FOOTER — AUTHENTIC MAC OS 7.6.1 CONTROL STRIP
    ========================================================= */
 .site-footer {
-  padding: 8px 0 10px;
+  padding: 8px 0 0;
   user-select: none;
   pointer-events: none;
 }
@@ -1596,10 +1596,7 @@ h4:hover .heading-anchor,
   display: inline-flex;
   align-items: stretch;
   height: 30px;
-  background: var(--strip-bg);
-  border-top: 1px solid var(--border-ink);
-  border-bottom: 1px solid var(--border-ink);
-  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+  background: transparent;
 }
 
 .s7-strip__cap,
@@ -1607,6 +1604,8 @@ h4:hover .heading-anchor,
 .s7-strip__mod {
   appearance: none;
   border: 0;
+  border-top: 1px solid var(--border-ink);
+  border-bottom: 1px solid var(--border-ink);
   border-right: 1px solid var(--border-ink);
   background: var(--strip-bg);
   box-shadow: inset 1px 1px 0 var(--strip-hi), inset -1px -1px 0 var(--strip-sh);
@@ -1683,32 +1682,28 @@ h4:hover .heading-anchor,
   margin-left: 1px;
 }
 
-/* Iconic chamfered right-end pull-tab */
+/* Iconic pointy 45°-chamfered Mac OS 7.6.1 pull-tab */
 .s7-strip__tab {
   appearance: none;
   border: 0;
-  border-right: 1px solid var(--border-ink);
-  border-radius: 0 8px 8px 0;
-  width: 16px;
-  background: var(--strip-bg);
-  box-shadow: inset 1px 1px 0 var(--strip-hi), inset -1px -1px 0 var(--strip-sh);
+  background: transparent;
+  padding: 0;
+  margin-left: -1px;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  padding: 0;
   cursor: pointer;
 }
 
-.s7-strip__tab:hover {
-  background: var(--chrome);
+.s7-strip__tab-svg {
+  display: block;
 }
 
-.s7-strip__grip {
-  width: 4px;
-  height: 16px;
-  background-image: radial-gradient(var(--border-ink) 1px, transparent 1px);
-  background-size: 2px 3px;
-  opacity: 0.7;
+.s7-strip__tab:hover .s7-strip__tab-svg polygon {
+  fill: var(--chrome);
+}
+
+.s7-strip.is-collapsed .s7-strip__tab {
+  margin-left: 0;
 }
 
 .s7-strip.is-collapsed .s7-strip__close,
