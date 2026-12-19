@@ -13,4 +13,4 @@ concurrency:
   cancel-in-progress: false
 jobs:
   site:
-    uses: tombell/workflows/.github/workflows/hugo.yml@main
+    uses: starkwm/workflows/.github/workflows/hugo.yml@8e96e03ea02fc39472d1d8d1d8021c9113b60d4a
