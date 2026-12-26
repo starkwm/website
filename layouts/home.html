@@ -16,7 +16,7 @@
             <button class="s7-box s7-box--zoom" type="button" aria-label="Collapse Stark HD window" aria-expanded="true" title="Collapse / Expand" data-shade="win-finder"></button>
           </div>
           <div class="s7-statusbar s7-statusbar--finder">
-            <span>{{ len $sections }} items</span>
+            <span>{{ add (len $sections) 1 }} items</span>
             <span>open source</span>
             <span>macOS 26+ &middot; Apple silicon</span>
           </div>
@@ -52,6 +52,27 @@
                     <span class="finder-icon__label">{{ .Title }}</span>
                   </a>
                 {{ end }}
+                <a
+                  class="finder-icon finder-icon--alias"
+                  href="/blood/"
+                  role="listitem"
+                  data-tool="blood"
+                  data-name="Blood Ports"
+                  data-version="Blood 0.0.22 (experimental)"
+                  data-summary="Pure-Blood ports of Stark's macOS daemons."
+                  data-desc="Experimental rewrites of skbd, sbar, stags, sborders, and stark-blood in Blood — no C sources, same configs and control sockets."
+                  data-says="blood pkg fetch && make build"
+                  data-install="git clone https://github.com/starkwm/stark-blood"
+                  data-url="/blood/"
+                  data-gif="/avatars/stark-blood-transparent.gif"
+                  data-png="/avatars/stark-blood-transparent.png"
+                  data-cta="Open Blood Lab"
+                >
+                  <span class="finder-icon__img">
+                    {{ partial "avatar" (dict "class" "project-avatar" "name" "stark-blood") }}
+                  </span>
+                  <span class="finder-icon__label finder-icon__label--alias">Blood Ports</span>
+                </a>
               </div>
             </div>
             <div class="s7-scrollbar" aria-hidden="true">
@@ -151,16 +172,33 @@
 
       <!-- Classic System 7 Desktop Icons (right margin) -->
       <aside class="s7-desktop-icons" aria-label="Desktop icons">
-        <button class="s7-desk-icon" type="button" id="desk-hd">
-          <svg class="s7-pixel-icon" width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-            <rect x="1" y="4" width="14" height="8" fill="var(--win-bg)" stroke="var(--text)" stroke-width="1" />
-            <rect x="2" y="9" width="12" height="2" fill="var(--chrome-dark)" />
-            <rect x="1" y="9" width="14" height="1" fill="var(--text)" />
-            <rect x="11" y="10" width="2" height="1" fill="var(--lime)" />
-            <rect x="3" y="6" width="5" height="1" fill="var(--text)" />
-          </svg>
-          <span class="s7-desk-icon__label">Stark HD</span>
-        </button>
+        <div class="s7-desktop-icons__top">
+          <button class="s7-desk-icon" type="button" id="desk-hd">
+            <svg class="s7-pixel-icon" width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="1" y="4" width="14" height="8" fill="var(--win-bg)" stroke="var(--text)" stroke-width="1" />
+              <rect x="2" y="9" width="12" height="2" fill="var(--chrome-dark)" />
+              <rect x="1" y="9" width="14" height="1" fill="var(--text)" />
+              <rect x="11" y="10" width="2" height="1" fill="var(--lime)" />
+              <rect x="3" y="6" width="5" height="1" fill="var(--text)" />
+            </svg>
+            <span class="s7-desk-icon__label">Stark HD</span>
+          </button>
+
+          <button class="s7-desk-icon s7-desk-icon--blood" type="button" id="desk-blood" title="Experimental Blood ports (click to inspect, double-click to open)">
+            <svg class="s7-pixel-icon" width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="2" y="1" width="11" height="14" fill="var(--chrome-dark)" stroke="var(--text)" stroke-width="1" />
+              <rect x="13" y="3" width="1" height="12" fill="var(--text)" />
+              <rect x="4" y="1" width="6" height="5" fill="var(--win-bg)" stroke="var(--text)" stroke-width="1" />
+              <rect x="7" y="2" width="2" height="3" fill="var(--text)" />
+              <rect x="4" y="8" width="7" height="6" fill="var(--win-bg)" stroke="var(--text)" stroke-width="1" />
+              <rect x="7" y="9" width="1" height="1" fill="var(--blood)" />
+              <rect x="6" y="10" width="3" height="2" fill="var(--blood)" />
+              <rect x="6" y="12" width="3" height="1" fill="var(--blood-deep)" />
+              <rect x="7" y="13" width="1" height="1" fill="var(--blood-deep)" />
+            </svg>
+            <span class="s7-desk-icon__label">Blood Lab</span>
+          </button>
+        </div>
 
         <button class="s7-desk-icon" type="button" id="desk-trash">
           <svg class="s7-pixel-icon" width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
@@ -175,5 +213,42 @@
         </button>
       </aside>
     </div>
+
+    <!-- Playful System 7 Floppy Disk Dialog for Blood Lab -->
+    <dialog class="s7-blood-disk s7-window" id="s7-blood-disk" aria-labelledby="s7-blood-disk-title">
+      <div class="s7-titlebar">
+        <button class="s7-box s7-blood-disk__close" type="button" aria-label="Close Blood Lab disk dialog"></button>
+        <span class="s7-stripes" aria-hidden="true"></span>
+        <h2 class="s7-title" id="s7-blood-disk-title">Blood Lab (1.4 MB)</h2>
+        <span class="s7-stripes" aria-hidden="true"></span>
+      </div>
+      <div class="s7-body s7-blood-disk__body">
+        <div class="s7-blood-disk__top">
+          <svg class="s7-pixel-icon" width="48" height="48" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="2" y="1" width="11" height="14" fill="var(--chrome-dark)" stroke="var(--border-ink)" stroke-width="1" />
+            <rect x="13" y="3" width="1" height="12" fill="var(--border-ink)" />
+            <rect x="4" y="1" width="6" height="5" fill="var(--win-bg)" stroke="var(--border-ink)" stroke-width="1" />
+            <rect x="7" y="2" width="2" height="3" fill="var(--border-ink)" />
+            <rect x="4" y="8" width="7" height="6" fill="var(--win-bg)" stroke="var(--border-ink)" stroke-width="1" />
+            <rect x="7" y="9" width="1" height="1" fill="var(--blood)" />
+            <rect x="6" y="10" width="3" height="2" fill="var(--blood)" />
+            <rect x="6" y="12" width="3" height="1" fill="var(--blood-deep)" />
+            <rect x="7" y="13" width="1" height="1" fill="var(--blood-deep)" />
+          </svg>
+          <div>
+            <strong>You found the experimental floppy.</strong>
+            <p>Inside: pure-Blood ports of <code>skbd</code>, <code>sbar</code>, <code>stags</code>, and <code>sborders</code>, plus the <code>stark-blood</code> macOS libraries.</p>
+          </div>
+        </div>
+        <div class="s7-blood-disk__meta">
+          <span>Format: Blood 0.0.22 (pre-alpha)</span>
+          <span>5 repos &middot; Apple silicon</span>
+        </div>
+        <div class="s7-blood-disk__actions">
+          <button class="s7-btn" type="button" id="s7-blood-eject">Eject</button>
+          <a class="s7-btn s7-btn--default" href="/blood/">Open Blood Lab</a>
+        </div>
+      </div>
+    </dialog>
   </div>
 {{ end }}

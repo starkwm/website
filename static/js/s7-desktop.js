@@ -84,11 +84,20 @@
     });
   });
 
-  // Desktop Icons: Stark HD & Trash
+  // Desktop Icons: Stark HD, Blood Lab floppy & Trash
   const deskHd = document.getElementById("desk-hd");
+  const deskBlood = document.getElementById("desk-blood");
+  const bloodDialog = document.getElementById("s7-blood-disk");
+  const bloodEject = document.getElementById("s7-blood-eject");
   const winFinder = document.getElementById("win-finder");
+  const winShell = document.getElementById("win-shell");
+
   if (deskHd && winFinder) {
     deskHd.addEventListener("click", () => {
+      if (deskBlood && deskBlood.hidden) {
+        deskBlood.hidden = false;
+        if (shellLive) shellLive.textContent = "mount /Volumes/Blood\\ Lab  # floppy remounted";
+      }
       winFinder.classList.remove("is-shaded");
       const shadeBtn = winFinder.querySelector("[data-shade]");
       if (shadeBtn) shadeBtn.setAttribute("aria-expanded", "true");
@@ -96,8 +105,39 @@
     });
   }
 
+  if (deskBlood) {
+    deskBlood.addEventListener("click", () => {
+      if (shellLive) shellLive.textContent = "mount /Volumes/Blood\\ Lab  # 1.4 MB experimental floppy";
+      if (bloodDialog && typeof bloodDialog.showModal === "function") {
+        bloodDialog.showModal();
+      } else {
+        window.location.href = "/blood/";
+      }
+    });
+    deskBlood.addEventListener("dblclick", () => {
+      if (bloodDialog && bloodDialog.open) bloodDialog.close();
+      window.location.href = "/blood/";
+    });
+  }
+
+  if (bloodDialog) {
+    bloodDialog.querySelectorAll(".s7-blood-disk__close").forEach(btn => {
+      btn.addEventListener("click", () => bloodDialog.close());
+    });
+    if (bloodEject && deskBlood) {
+      bloodEject.addEventListener("click", () => {
+        bloodDialog.close();
+        deskBlood.hidden = true;
+        if (shellLive) shellLive.textContent = "diskutil eject /Volumes/Blood\\ Lab  # click Stark HD to remount";
+        if (winShell) {
+          winShell.classList.remove("is-shaded");
+          focusWindow(winShell);
+        }
+      });
+    }
+  }
+
   const deskTrash = document.getElementById("desk-trash");
-  const winShell = document.getElementById("win-shell");
   if (deskTrash) {
     deskTrash.addEventListener("click", () => {
       if (shellLive) shellLive.textContent = "echo 'Trash is empty — your Mac is already tidy.'";
@@ -124,7 +164,8 @@
 
   function selectIcon(icon, shouldFocusInfo) {
     icons.forEach(el => el.classList.toggle("is-selected", el === icon));
-    const { name, version, summary, desc, says, install, url, gif, png } = icon.dataset;
+    const { tool, name, version, summary, desc, says, install, url, gif, png, cta } = icon.dataset;
+    const isBlood = tool === "blood";
 
     if (infoTitle) infoTitle.textContent = `${name} Info`;
     if (infoName) infoName.textContent = name;
@@ -137,7 +178,8 @@
     if (infoCopyStatus) infoCopyStatus.textContent = "";
     if (infoDocs) {
       infoDocs.href = url;
-      infoDocs.setAttribute("aria-label", `Open ${name} documentation`);
+      infoDocs.textContent = cta || "Open Docs";
+      infoDocs.setAttribute("aria-label", isBlood ? "Open Blood Lab page" : `Open ${name} documentation`);
     }
     if (shellLive && says) shellLive.textContent = says;
 
