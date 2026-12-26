@@ -27,6 +27,8 @@
   --accent: #224499;
   --lime: #5a9114;
   --lime-bright: #9bd63c;
+  --blood: #b51f2b;
+  --blood-deep: #7f121b;
   --code-bg: #f4f4f8;
   --code-text: #111114;
   --win-shadow: 2px 2px 0 #000000;
@@ -74,6 +76,8 @@
   --accent: #a9d94c;
   --lime: #a9d94c;
   --lime-bright: #a9d94c;
+  --blood: #e45764;
+  --blood-deep: #b02a37;
   --code-bg: #1c201d;
   --code-text: #e6ebe2;
   --win-shadow: 2px 2px 0 rgba(0, 0, 0, 0.6);
@@ -310,6 +314,10 @@ input:focus-visible {
   font-family: var(--font-chicago);
   font-size: 11px;
   opacity: 0.75;
+}
+
+.s7-menu__alias {
+  font-style: italic;
 }
 
 .s7-menu__sep {
@@ -669,6 +677,17 @@ a.s7-box:hover {
   user-select: none;
 }
 
+.s7-desktop-icons__top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.s7-desk-icon[hidden] {
+  display: none;
+}
+
 .s7-desk-icon {
   appearance: none;
   border: 0;
@@ -812,6 +831,326 @@ a.s7-box:hover {
   gap: 10px;
 }
 
+/* Blood Lab Floppy Disk Dialog */
+.s7-blood-disk:not([open]) {
+  display: none;
+}
+
+.s7-blood-disk {
+  width: min(27rem, calc(100% - 2rem));
+  margin: auto;
+  padding: 0;
+  color: var(--text);
+}
+
+.s7-blood-disk::backdrop {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.s7-blood-disk__body {
+  padding: 16px 18px;
+}
+
+.s7-blood-disk__top {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.s7-blood-disk__top strong {
+  display: block;
+  font-family: var(--font-chicago);
+  font-size: 14.5px;
+  font-weight: 400;
+  margin-bottom: 5px;
+}
+
+.s7-blood-disk__top p {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.s7-blood-disk__top code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+}
+
+.s7-blood-disk__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin: 14px 0 16px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.s7-blood-disk__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* =========================================================
+   BLOOD LAB PAGE (/blood/)
+   ========================================================= */
+.s7-blood-stage {
+  padding-bottom: 24px;
+}
+
+.s7-window--blood {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.blood-body {
+  padding: 22px 26px 28px;
+  min-width: 0;
+}
+
+.blood-hero {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.blood-hero__emblem {
+  flex: none;
+  padding: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-muted);
+}
+
+.blood-hero__emblem svg {
+  display: block;
+}
+
+.blood-hero__kicker {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--blood);
+  margin-bottom: 4px;
+}
+
+.blood-hero__text h1 {
+  font-family: var(--font-chicago);
+  font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+.blood-hero__text p {
+  margin-top: 6px;
+  max-width: 58ch;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.blood-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 18px 0 24px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--blood);
+  background: var(--surface-muted);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.blood-notice__icon {
+  flex: none;
+  margin-top: 1px;
+}
+
+.blood-section + .blood-section {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+
+.blood-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 14px;
+  margin-bottom: 14px;
+}
+
+.blood-section__head h2 {
+  font-family: var(--font-chicago);
+  font-size: 1.15rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.blood-section__meta,
+.blood-section__link {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+.blood-section__intro {
+  margin-bottom: 14px;
+  max-width: 62ch;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.blood-section__intro code {
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+  color: var(--code-text);
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 0.08rem 0.28rem;
+}
+
+.blood-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.blood-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 15px 16px;
+  border: 1px solid var(--border-strong);
+  background: var(--win-bg);
+}
+
+.blood-card__top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.blood-card__avatar .project-avatar {
+  width: 48px;
+  height: 48px;
+}
+
+.blood-card__meta h3 {
+  font-family: var(--font-chicago);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+.blood-card__meta h3 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.blood-card__meta h3 a:hover {
+  color: var(--blood);
+  text-decoration: underline;
+}
+
+.blood-card__summary {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.blood-card__req {
+  display: inline-block;
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-soft);
+}
+
+.blood-card__note {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.blood-card__cmd {
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--code-text);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.blood-card__actions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.blood-swm-row {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border: 1px dashed var(--border-strong);
+  background: var(--surface-muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  font-size: 13.5px;
+}
+
+.blood-swm-row__lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.blood-swm-row__icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  image-rendering: pixelated;
+  flex: none;
+}
+
+:root:not([data-theme="dark"]) .blood-swm-row__icon {
+  filter:
+    drop-shadow(0.75px 0 0 #1e2a10)
+    drop-shadow(-0.75px 0 0 #1e2a10)
+    drop-shadow(0 0.75px 0 #1e2a10)
+    drop-shadow(0 -0.75px 0 #1e2a10)
+    saturate(1.15);
+}
+
+.blood-footer {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .s7-desktop[data-borders="on"] .s7-window.is-focused {
   outline: 3px solid var(--lime-bright);
   outline-offset: 2px;
@@ -927,6 +1266,10 @@ a.s7-box:hover {
   font-weight: 400;
   padding: 1px 7px;
   line-height: 1.3;
+}
+
+.finder-icon__label--alias {
+  font-style: italic;
 }
 
 .finder-icon.is-selected .finder-icon__label {
@@ -1823,6 +2166,37 @@ h4:hover .heading-anchor,
   .s7-strip {
     max-width: 100%;
     overflow-x: auto;
+  }
+
+  .blood-body {
+    padding: 16px 14px 20px;
+  }
+
+  .s7-window--blood .s7-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .s7-window--blood .s7-statusbar {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+
+  .s7-window--blood .s7-body--with-scroll {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .s7-window--blood .s7-scrollbar {
+    display: none;
+  }
+
+  .blood-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .blood-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

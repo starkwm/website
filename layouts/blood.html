@@ -1,0 +1,179 @@
+{{ define "title" }}{{ .Title }} &middot; {{ .Site.Title }}{{ end }}
+
+{{ define "main" }}
+  {{ $ports := slice
+    (dict
+      "name" "skbd-blood"
+      "tool" "skbd"
+      "summary" "Keyboard shortcut daemon"
+      "repo" "https://github.com/starkwm/skbd-blood"
+      "docs" "/skbd/"
+      "macos" "macOS 15+"
+      "run" "./skbd --config ~/.config/skbd/skbdrc"
+      "note" "Reads the same skbdrc configuration, CLI flags, and lock file as skbd."
+    )
+    (dict
+      "name" "sbar-blood"
+      "tool" "sbar"
+      "summary" "Customisable status bar"
+      "repo" "https://github.com/starkwm/sbar-blood"
+      "docs" "/sbar/"
+      "macos" "macOS 26+"
+      "run" "./sbar --config example/config.json"
+      "note" "Implements every sbar item type, text templates, popovers, side bars, and plugins."
+    )
+    (dict
+      "name" "stags-blood"
+      "tool" "stags"
+      "summary" "Window tagging daemon"
+      "repo" "https://github.com/starkwm/stags-blood"
+      "docs" "/stags/"
+      "macos" "macOS 15+"
+      "run" "./stags daemon"
+      "note" "Tags windows in the active Space and parks hidden ones at a display edge."
+    )
+    (dict
+      "name" "sborders-blood"
+      "tool" "sborders"
+      "summary" "Window borders daemon"
+      "repo" "https://github.com/starkwm/sborders-blood"
+      "docs" "/sborders/"
+      "macos" "macOS 26+"
+      "run" "./sborders"
+      "note" "Draws active and inactive window borders with the same JSONC config and socket protocol."
+    )
+  }}
+  {{ $packages := slice
+    (dict "name" "macos" "desc" "Global hotkeys, key names, workspace lifecycle, CoreGraphics drawing, display geometry, window lists, Accessibility control, and a unified event loop with a fake Mac for tests.")
+    (dict "name" "configuration" "desc" "Byte-offset-preserving JSONC normalisation and kqueue file watching, with a fake watcher for tests.")
+    (dict "name" "ipc" "desc" "Unix-domain control socket client, poll-driven server, StarkIPC-compatible JSON messages, and an in-memory fake bus.")
+    (dict "name" "skylight" "desc" "WindowServer Space queries and window management via runtime-loaded SkyLight.framework, with fake layers for tests.")
+  }}
+  <div class="s7-docs-stage s7-blood-stage">
+    <section class="s7-window s7-window--blood is-focused" aria-labelledby="blood-win-title">
+      <div class="s7-titlebar">
+        <a class="s7-box" href="{{ site.Home.RelPermalink }}" aria-label="Return to Stark HD desktop" title="Back to Stark HD"></a>
+        <span class="s7-stripes" aria-hidden="true"></span>
+        <span class="s7-title" id="blood-win-title">Blood Lab &mdash; Experimental Ports</span>
+        <span class="s7-stripes" aria-hidden="true"></span>
+      </div>
+      <div class="s7-statusbar s7-statusbar--finder">
+        <span>5 repositories &middot; 4 daemons + 1 library suite</span>
+        <span>Blood {{ .Params.bloodVersion | default "0.0.22" }} &middot; pre-alpha &middot; Apple silicon</span>
+      </div>
+
+      <div class="s7-body s7-body--with-scroll">
+        <div class="s7-body__main blood-body">
+          <header class="blood-hero">
+            <div class="blood-hero__emblem">
+              {{ partial "avatar" (dict "class" "project-avatar" "name" "stark-blood") }}
+            </div>
+            <div class="blood-hero__text">
+              <div class="blood-hero__kicker">Floppy Disk &middot; /Volumes/Blood Lab</div>
+              <h1>{{ .Title }}</h1>
+              <p>Pure-<a href="https://blood-lang.org">Blood</a> ports of Stark's macOS daemons and shared system libraries &mdash; no C sources, no custom FFI, same configs and control sockets.</p>
+            </div>
+          </header>
+
+          <div class="blood-notice" role="note">
+            <svg class="blood-notice__icon" width="24" height="24" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+              <polygon points="8,1 15,14 1,14" fill="var(--win-bg)" stroke="var(--border-ink)" stroke-width="1" />
+              <rect x="7" y="5" width="2" height="5" fill="var(--blood)" />
+              <rect x="7" y="11" width="2" height="2" fill="var(--blood)" />
+            </svg>
+            <p><strong>Experimental lab build.</strong> Blood is pre-alpha and changes without backwards compatibility. These ports have no binary releases &mdash; for everyday use, install the supported Swift versions from <a href="{{ site.Home.RelPermalink }}">Stark HD</a>.</p>
+          </div>
+
+          <section class="blood-section" aria-labelledby="blood-daemons-heading">
+            <div class="blood-section__head">
+              <h2 id="blood-daemons-heading">Ported Daemons</h2>
+              <span class="blood-section__meta">4 of 5 tools ported</span>
+            </div>
+
+            <div class="blood-grid">
+              {{ range $ports }}
+                <article class="blood-card">
+                  <div class="blood-card__top">
+                    <div class="blood-card__avatar">
+                      {{ partial "avatar" (dict "class" "project-avatar" "name" .name) }}
+                    </div>
+                    <div class="blood-card__meta">
+                      <h3><a href="{{ .repo }}">{{ .name }}</a></h3>
+                      <p class="blood-card__summary">{{ .summary }}</p>
+                      <span class="blood-card__req">{{ .macos }} &middot; Blood {{ $.Params.bloodVersion | default "0.0.22" }}</span>
+                    </div>
+                  </div>
+                  <p class="blood-card__note">{{ .note }}</p>
+                  <div class="blood-card__cmd">
+                    <code>{{ .run }}</code>
+                  </div>
+                  <div class="blood-card__actions">
+                    <a class="s7-btn" href="{{ .docs }}">Swift Docs</a>
+                    <a class="s7-btn s7-btn--default" href="{{ .repo }}">View Repo</a>
+                  </div>
+                </article>
+              {{ end }}
+            </div>
+
+            <div class="blood-swm-row">
+              <div class="blood-swm-row__lead">
+                <img class="blood-swm-row__icon" src="/avatars/swm-transparent.png" width="24" height="24" alt="" />
+                <span><strong>swm</strong> &mdash; Swift-only for now; no Blood port yet.</span>
+              </div>
+              <a class="s7-btn" href="/swm/">Open swm Docs</a>
+            </div>
+          </section>
+
+          <section class="blood-section" aria-labelledby="blood-lib-heading">
+            <div class="blood-section__head">
+              <h2 id="blood-lib-heading">Shared Foundation: stark-blood</h2>
+              <a class="blood-section__link" href="https://github.com/starkwm/stark-blood">github.com/starkwm/stark-blood</a>
+            </div>
+            <p class="blood-section__intro">All four daemons share a single Blood library suite for macOS system services, replacing <code>stark-configuration</code>, <code>stark-ipc</code>, and <code>stark-skylight</code> with pure Blood packages and testable fakes.</p>
+
+            <div class="prose">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Package</th>
+                    <th>Provides</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {{ range $packages }}
+                    <tr>
+                      <td><code>{{ .name }}</code></td>
+                      <td>{{ .desc }}</td>
+                    </tr>
+                  {{ end }}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="blood-section" aria-labelledby="blood-build-heading">
+            <div class="blood-section__head">
+              <h2 id="blood-build-heading">Build from Source</h2>
+              <span class="blood-section__meta">Apple silicon &middot; Blood {{ .Params.bloodVersion | default "0.0.22" }}</span>
+            </div>
+            <div class="prose">
+              {{ .Content }}
+            </div>
+          </section>
+
+          <footer class="blood-footer">
+            <a class="s7-btn" href="{{ site.Home.RelPermalink }}">Back to Stark HD</a>
+            <a class="s7-btn s7-btn--default" href="https://github.com/orgs/starkwm/repositories?q=blood">All Blood Repos on GitHub</a>
+          </footer>
+        </div>
+
+        <div class="s7-scrollbar" aria-hidden="true">
+          <span class="s7-scroll-arrow s7-scroll-arrow--up"></span>
+          <span class="s7-scroll-track"><span class="s7-scroll-thumb s7-scroll-thumb--tall"></span></span>
+          <span class="s7-scroll-arrow s7-scroll-arrow--down"></span>
+          <span class="s7-growbox"></span>
+        </div>
+      </div>
+    </section>
+  </div>
+{{ end }}
